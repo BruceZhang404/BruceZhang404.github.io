@@ -14,7 +14,7 @@
       content="Personal homepage for a university student focused on computer vision, computer graphics, 3D Gaussian Splatting, and real-time rendering."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://your-username.github.io/" />
+    <meta property="og:url" content="https://brucezhang404.github.io/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="styles.css" />
@@ -302,10 +302,43 @@
               <p class="eyebrow" data-i18n="publications.eyebrow">Publications</p>
               <h2 data-i18n="publications.title">Selected papers</h2>
             </div>
-            <p class="section-note" data-i18n="publications.note">
-              In preparation. Updates will be added here.
-            </p>
           </div>
+          <article class="paper" aria-labelledby="mattex-title">
+            <div class="paper-heading">
+              <span class="paper-status" data-i18n="paper.status">Unpublished manuscript</span>
+              <h3 id="mattex-title" lang="en"><span>MatTex-GS:</span> Material-Aware Local Texture Manipulation in 3D Gaussian Splatting</h3>
+            </div>
+            <figure class="teaser" aria-labelledby="mattex-caption">
+              <div class="comparison">
+                <img class="edited" src="assets/mattex-gs/room-pink.webp" alt="" loading="lazy" />
+                <img class="original" src="assets/mattex-gs/room-original.webp" alt="" loading="lazy" />
+                <span class="before-label" data-i18n="paper.original">Original</span>
+                <span class="after-label">MatTex-GS</span>
+                <input type="range" min="0" max="100" value="42" aria-labelledby="mattex-caption" />
+                <span class="divider" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 11l-5 5 5 5m6-10 5 5-5 5" />
+                  </svg>
+                </span>
+              </div>
+              <div class="teaser-controls">
+                <div class="choices">
+                  <button type="button" data-scene="room" aria-pressed="true" data-i18n="paper.room">Living room</button>
+                  <button type="button" data-scene="train" aria-pressed="false" data-i18n="paper.train">Train</button>
+                </div>
+                <div class="choices">
+                  <button type="button" data-texture="blue" aria-pressed="false" data-i18n="paper.blue">Blue</button>
+                  <button type="button" data-texture="pink" aria-pressed="true" data-i18n="paper.pink">Pink</button>
+                </div>
+              </div>
+              <figcaption id="mattex-caption" data-i18n="paper.caption">Drag to compare the original scene with the new texture.</figcaption>
+            </figure>
+            <p class="paper-summary" data-i18n="paper.summary">
+              With one click and a reference texture, MatTex-GS can change the upholstery on a sofa
+              and armchair or the finish on a locomotive. It combines views of the scene to find surfaces
+              that share a material and keep the new texture consistent as the camera moves.
+            </p>
+          </article>
         </div>
       </section>
 

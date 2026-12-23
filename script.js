@@ -126,8 +126,15 @@ const translations = {
     "education.item1.body": "Focus on computer vision, computer graphics, and real-time rendering.",
     "publications.eyebrow": "Publications",
     "publications.title": "Selected papers",
-    "publications.note": "In preparation. Updates will be added here.",
-    "publications.cta": "Request full list",
+    "paper.status": "Unpublished manuscript",
+    "paper.original": "Original",
+    "paper.room": "Living room",
+    "paper.train": "Train",
+    "paper.blue": "Blue",
+    "paper.pink": "Pink",
+    "paper.caption": "Drag to compare the original scene with the new texture.",
+    "paper.summary":
+      "With one click and a reference texture, MatTex-GS can change the upholstery on a sofa and armchair or the finish on a locomotive. It combines views of the scene to find surfaces that share a material and keep the new texture consistent as the camera moves.",
     "contact.eyebrow": "Contact",
     "contact.title": "Let's connect for research and internships.",
     "contact.body":
@@ -153,7 +160,7 @@ const translations = {
     "nav.education": "教育经历",
     "nav.stack": "技术栈",
     "nav.projects": "项目经历",
-    "nav.publications": "论文发表",
+    "nav.publications": "研究论文",
     "nav.contact": "联系",
     "nav.menu": "菜单",
     "hero.eyebrow": "北京大学 | 2023级",
@@ -223,10 +230,17 @@ const translations = {
     "education.item1.year": "2023-至今",
     "education.item1.title": "北京大学 智能科学与技术 本科",
     "education.item1.body": "方向为计算机视觉、计算机图形学与实时渲染。",
-    "publications.eyebrow": "论文发表",
+    "publications.eyebrow": "研究论文",
     "publications.title": "代表性论文",
-    "publications.note": "暂为空，后续更新。",
-    "publications.cta": "索取完整列表",
+    "paper.status": "未发表稿件",
+    "paper.original": "原图",
+    "paper.room": "客厅",
+    "paper.train": "火车",
+    "paper.blue": "蓝色",
+    "paper.pink": "粉色",
+    "paper.caption": "拖动滑块，对比纹理替换前后的效果。",
+    "paper.summary":
+      "点选目标材质，再提供一张参考纹理，MatTex-GS 就能给沙发和单人椅一起换面料，或给火车头换涂装。它融合多个视角的材质信息，识别彼此分离的同材质区域，让新纹理在不同视角下保持一致。",
     "contact.eyebrow": "联系",
     "contact.title": "欢迎联系研究合作或实习。",
     "contact.body":
@@ -310,5 +324,34 @@ if (themeToggle) {
     const nextTheme = currentTheme === "dark" ? "light" : "dark";
     localStorage.setItem("preferredTheme", nextTheme);
     setTheme(nextTheme);
+  });
+}
+
+const teaser = document.querySelector(".teaser");
+if (teaser) {
+  const slider = teaser.querySelector("input");
+  const updateSplit = () => {
+    teaser.style.setProperty("--split", slider.value + "%");
+    teaser.querySelector(".before-label").hidden = slider.valueAsNumber < 25;
+    teaser.querySelector(".after-label").hidden = slider.valueAsNumber > 68;
+  };
+  slider.addEventListener("input", updateSplit);
+  updateSplit();
+
+  teaser.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      button.parentElement.querySelectorAll("button").forEach((option) => {
+        option.setAttribute("aria-pressed", String(option === button));
+      });
+      const scene = teaser.querySelector('[data-scene][aria-pressed="true"]').dataset.scene;
+      const texture = teaser.querySelector('[data-texture][aria-pressed="true"]').dataset.texture;
+      const prefix = "assets/mattex-gs/" + scene + "-";
+      teaser.querySelector(".original").src = prefix + "original.webp";
+      teaser.querySelector(".edited").src = prefix + texture + ".webp";
+      if (slider.valueAsNumber > 90) {
+        slider.value = 42;
+        updateSplit();
+      }
+    });
   });
 }

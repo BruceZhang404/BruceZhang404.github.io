@@ -82,8 +82,10 @@ nav a { padding-block: 8px; }
 .menu, .sun, [data-theme="dark"] .moon { display: none; }
 [data-theme="dark"] .sun { display: block; }
 
-section, #stack, #contact { scroll-margin-top: 76px; }
+section, #contact { scroll-margin-top: 76px; }
 section { padding: 46px 0 52px; }
+/* Keep existing links to the manuscript section aligned below the header. */
+#publications { scroll-margin-top: 122px; }
 section + section, footer { border-top: 1px solid var(--line); }
 #about {
   display: grid;
@@ -176,12 +178,10 @@ html:lang(zh) h1 span[lang="en"] { font-size: 28px; color: var(--muted); letter-
 [data-texture="pink"]::before { background: #d884a1; }
 figcaption { display: none; }
 .entry, footer { display: flex; justify-content: space-between; gap: 16px; }
-.entry + .entry, #projects article + article { margin-top: 26px; }
-.entry span, footer, #stack { color: var(--muted); font-size: 14px; }
+.entry + .entry { margin-top: 26px; }
+.entry span, footer { color: var(--muted); font-size: 14px; }
 .entry span { white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px; }
-.entry p, #projects article p { margin-top: 5px; max-width: 74ch; }
-#stack { margin-top: 32px; }
-#stack strong { color: var(--ink); margin-right: 8px; }
+.entry p { margin-top: 5px; max-width: 74ch; }
 footer { padding: 25px 0 40px; }
 
 @media (max-width: 900px) {
@@ -213,8 +213,9 @@ footer { padding: 25px 0 40px; }
   }
   nav.open { display: flex; }
   nav a { padding-block: 11px; }
-  section, #stack, #contact { scroll-margin-top: 62px; }
+  section, #contact { scroll-margin-top: 62px; }
   section { padding-block: 34px 38px; }
+  #publications { scroll-margin-top: 96px; }
   h2, :lang(zh-CN) h2 { font-size: 27px; margin-bottom: 22px; }
   #about { display: block; padding-block: 44px 38px; }
   #knot { display: none; }
@@ -233,7 +234,7 @@ footer { padding: 25px 0 40px; }
   .entry { display: block; position: relative; }
   .entry span { position: absolute; top: 0; right: 0; font-size: 13px; }
   h3 { font-size: 17px; }
-  .entry p, #projects article p { font-size: 15px; }
+  .entry p { font-size: 15px; }
 }
 @media (max-width: 380px) {
   .entry span { position: static; }

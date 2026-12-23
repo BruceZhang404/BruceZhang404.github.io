@@ -101,6 +101,8 @@ h1 span[lang="zh-CN"] { font-size: 25px; color: var(--muted); letter-spacing: .0
 html:lang(zh) h1 span[lang="zh-CN"] { order: -1; font-size: 54px; color: var(--ink); font-weight: 600; }
 html:lang(zh) h1 span[lang="en"] { font-size: 28px; color: var(--muted); letter-spacing: -.03em; }
 .bio p { margin: 22px 0; max-width: 560px; font-size: 18px; line-height: 1.7; }
+.bio p:has(+ p) { margin-bottom: 0; }
+.bio p + p { margin-top: 12px; text-wrap: pretty; }
 .bio p:lang(zh) { line-height: 1.95; text-wrap: balance; }
 #contact { gap: 6px 26px; flex-wrap: wrap; color: var(--accent); font-size: 15px; }
 #contact a { gap: 8px; min-height: 32px; }
@@ -179,8 +181,10 @@ html:lang(zh) h1 span[lang="en"] { font-size: 28px; color: var(--muted); letter-
 figcaption { display: none; }
 .entry, footer { display: flex; justify-content: space-between; gap: 16px; }
 .entry + .entry { margin-top: 26px; }
-.entry span, footer { color: var(--muted); font-size: 14px; }
-.entry span { white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.entry > span, footer { color: var(--muted); font-size: 14px; }
+.entry > span { white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.advisor a { color: var(--accent); text-underline-offset: 3px; }
+.advisor a:hover { text-decoration: underline; }
 .entry p { margin-top: 5px; max-width: 74ch; }
 footer { padding: 25px 0 40px; }
 
@@ -232,11 +236,11 @@ footer { padding: 25px 0 40px; }
   .paper-status { margin-top: 6px; }
   .controls button { min-height: 38px; }
   .entry { display: block; position: relative; }
-  .entry span { position: absolute; top: 0; right: 0; font-size: 13px; }
+  .entry > span { position: absolute; top: 0; right: 0; font-size: 13px; }
   h3 { font-size: 17px; }
   .entry p { font-size: 15px; }
 }
 @media (max-width: 380px) {
-  .entry span { position: static; }
+  .entry > span { position: static; }
   .controls div { gap: 10px; }
 }

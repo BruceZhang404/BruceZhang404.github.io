@@ -103,7 +103,13 @@ html:lang(zh) h1 span[lang="en"] { font-size: 28px; color: var(--muted); letter-
 .bio p { margin: 22px 0; max-width: 560px; font-size: 18px; line-height: 1.7; }
 .bio p:has(+ p) { margin-bottom: 0; }
 .bio p + p { margin-top: 12px; text-wrap: pretty; }
-.bio p:lang(zh) { line-height: 1.95; text-wrap: balance; }
+.bio p:lang(zh) {
+  line-height: 1.95;
+  /* Prefer punctuation and explicit phrase boundaries over mid-word breaks. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 #contact { gap: 6px 26px; flex-wrap: wrap; color: var(--accent); font-size: 15px; }
 #contact a { gap: 8px; min-height: 32px; }
 #contact a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }

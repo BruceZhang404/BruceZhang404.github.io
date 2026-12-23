@@ -10,14 +10,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://brucezhang404.github.io/" />
     <link rel="icon" href="assets/monogram.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=zh-wrap" />
+    <link rel="stylesheet" href="styles.css?v=en" />
     <script>
       try {
         const theme = localStorage.getItem("preferredTheme");
         if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
-    <script defer src="script.js?v=academic"></script>
+    <script defer src="script.js?v=en"></script>
     <script defer src="knot.js"></script>
     <noscript>
       <style>
@@ -30,20 +30,17 @@
     <header>
       <div class="wrap header-inner">
         <a href="#top" class="monogram" aria-label="Jiacheng Zhang">JZ<span>.</span></a>
-        <nav id="navigation" aria-label="Main" data-label-zh="主导航">
-          <a href="#about" data-zh="关于">About</a>
-          <a href="#work" data-zh="研究成果">Selected Work</a>
-          <a href="#education" data-zh="教育经历">Education</a>
+        <nav id="navigation" aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#work">Selected Work</a>
+          <a href="#education">Education</a>
         </nav>
         <div class="settings">
-          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
-          <button type="button" class="icon theme" aria-label="Dark mode" data-label-zh="深色模式" aria-pressed="false">
+          <button type="button" class="icon theme" aria-label="Dark mode" aria-pressed="false">
             <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14a9 9 0 0 1-10.7-10.8A9 9 0 1 0 20.8 14Z"/></svg>
             <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
           </button>
-          <button type="button" class="icon menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu" data-label-zh="菜单">
+          <button type="button" class="icon menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
           </button>
         </div>
@@ -53,9 +50,9 @@
     <main class="wrap">
       <section id="about" aria-labelledby="name">
         <div class="bio">
-          <h1 id="name"><span lang="en">Jiacheng Zhang</span> <span lang="zh-CN">张嘉诚</span></h1>
-          <p data-zh="我在北京大学读本科，主修智能科学与技术。研究方向为基础模型、三维视觉和具身智能。">I’m an undergraduate in Intelligent Science and Technology at Peking University. My research interests include foundation models, 3D vision, and embodied AI.</p>
-          <p><span data-zh="我尤其关注智能体">I’m especially interested in how agents </span><wbr><span data-zh="如何在部署后持续学习，利用环境反馈改进决策，适应新的任务和场景。">can keep learning after deployment, using feedback from their actions to adapt to new tasks and environments.</span></p>
+          <h1 id="name">Jiacheng Zhang</h1>
+          <p>I’m an undergraduate in Intelligent Science and Technology at Peking University. My research interests include foundation models, 3D vision, and embodied AI.</p>
+          <p>I’m especially interested in how agents can keep learning after deployment, using feedback from their actions to adapt to new tasks and environments.</p>
           <div id="contact">
             <a href="mailto:zhangjiacheng@stu.pku.edu.cn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
@@ -71,17 +68,17 @@
       </section>
 
       <section id="work" aria-labelledby="publications">
-        <h2 id="publications" data-zh="研究成果">Selected Work</h2>
+        <h2 id="publications">Selected Work</h2>
         <article class="paper" aria-labelledby="mattex-title">
           <div class="paper-heading">
-            <h3 id="mattex-title" lang="en">MatTex-GS: Material-Aware Local Texture Manipulation in 3D Gaussian Splatting</h3>
-            <p class="paper-status" data-zh="未发表稿件">Unpublished manuscript</p>
+            <h3 id="mattex-title">MatTex-GS: Material-Aware Local Texture Manipulation in 3D Gaussian Splatting</h3>
+            <p class="paper-status">Unpublished manuscript</p>
           </div>
           <figure class="teaser">
             <div class="comparison">
               <img class="edited" src="assets/mattex-gs/room-pink.webp" alt="" width="1070" height="615" />
               <img class="original" src="assets/mattex-gs/room-original.webp" alt="" width="1070" height="615" />
-              <span class="before" data-zh="原图">Original</span>
+              <span class="before">Original</span>
               <span class="after">MatTex-GS</span>
               <input type="range" min="0" max="100" value="42" aria-labelledby="compare-caption" />
               <span class="divider" aria-hidden="true">
@@ -89,43 +86,43 @@
               </span>
             </div>
             <div class="controls">
-              <div role="group" aria-label="Scene" data-label-zh="场景">
-                <button type="button" data-scene="room" aria-pressed="true" data-zh="客厅">Living room</button>
-                <button type="button" data-scene="train" aria-pressed="false" data-zh="火车">Train</button>
+              <div role="group" aria-label="Scene">
+                <button type="button" data-scene="room" aria-pressed="true">Living room</button>
+                <button type="button" data-scene="train" aria-pressed="false">Train</button>
               </div>
-              <div role="group" aria-label="Texture" data-label-zh="纹理">
-                <button type="button" data-texture="blue" aria-pressed="false" data-zh="蓝色">Blue</button>
-                <button type="button" data-texture="pink" aria-pressed="true" data-zh="粉色">Pink</button>
+              <div role="group" aria-label="Texture">
+                <button type="button" data-texture="blue" aria-pressed="false">Blue</button>
+                <button type="button" data-texture="pink" aria-pressed="true">Pink</button>
               </div>
             </div>
-            <figcaption id="compare-caption" data-zh="拖动滑块，对比纹理替换前后的效果。">Drag to compare the original scene and the edited texture.</figcaption>
+            <figcaption id="compare-caption">Drag to compare the original scene and the edited texture.</figcaption>
           </figure>
-          <p class="summary" data-zh="点选目标材质并提供一张参考纹理，MatTex-GS 就能同时替换沙发和单人椅的面料，或为火车头更换涂装。它融合多个视角的材质信息，识别彼此分离的同材质区域，让新纹理在不同视角下保持一致。">With one click and a reference texture, MatTex-GS can change the upholstery on a sofa and armchair or the finish on a locomotive. It combines multiple views to find surfaces that share a material and keep the new texture consistent as the camera moves.</p>
+          <p class="summary">With one click and a reference texture, MatTex-GS can change the upholstery on a sofa and armchair or the finish on a locomotive. It combines multiple views to find surfaces that share a material and keep the new texture consistent as the camera moves.</p>
         </article>
       </section>
 
       <section id="education" aria-labelledby="degrees">
-        <h2 id="degrees" data-zh="教育经历">Education</h2>
+        <h2 id="degrees">Education</h2>
         <div class="entry">
           <div>
-            <h3 data-zh="北京大学">Peking University</h3>
-            <p data-zh="GIL 实验室，直博">Direct-entry PhD, Graphics Intelligence Lab (GIL)</p>
-            <p class="advisor"><span data-zh="导师">Advised by</span> <a href="https://lishengpku.github.io/" data-zh="李胜">Prof. Sheng Li</a></p>
+            <h3>Peking University</h3>
+            <p>Direct-entry PhD, Graphics Intelligence Lab (GIL)</p>
+            <p class="advisor">Advised by <a href="https://lishengpku.github.io/">Prof. Sheng Li</a></p>
           </div>
-          <span data-zh="2027 年入学">Starting in 2027</span>
+          <span>Starting in 2027</span>
         </div>
         <div class="entry">
           <div>
-            <h3 data-zh="北京大学">Peking University</h3>
-            <p data-zh="智能科学与技术，本科">B.S. in Intelligent Science and Technology</p>
+            <h3>Peking University</h3>
+            <p>B.S. in Intelligent Science and Technology</p>
           </div>
-          <span data-zh="2023 年至今">2023 – Present</span>
+          <span>2023 – Present</span>
         </div>
       </section>
     </main>
     <footer class="wrap">
-      <span data-zh="© 张嘉诚">© Jiacheng Zhang</span>
-      <a href="#top"><span data-zh="回到顶部">Back to top</span> ↑</a>
+      <span>© Jiacheng Zhang</span>
+      <a href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>

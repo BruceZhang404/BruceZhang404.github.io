@@ -1,12 +1,12 @@
 # Jiacheng Zhang
 
-[Bilingual academic homepage](https://brucezhang404.github.io/) hosted on GitHub Pages. The site uses plain HTML, CSS, and JavaScript with system fonts.
+[Academic homepage](https://brucezhang404.github.io/) hosted on GitHub Pages. The site uses plain HTML, CSS, and JavaScript with system fonts.
 
 ## Editing
 
-- Edit English copy in `index.html` and the corresponding Chinese text in the same element’s `data-zh` attribute. Translated accessibility labels use `data-label-zh`.
+- Edit the page content and links in `index.html`.
 - Adjust typography, spacing, and theme colors in `styles.css`.
-- Language, theme, navigation, and the comparison slider are handled by `script.js`. The point cloud is drawn by `knot.js`.
+- Theme, navigation, and the comparison slider are handled by `script.js`. The point cloud is drawn by `knot.js`.
 - The publication teaser uses six WebP images in `assets/mattex-gs/`.
 
 ## Preview and deployment

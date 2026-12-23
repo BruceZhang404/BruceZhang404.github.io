@@ -1,5 +1,4 @@
 const root = document.documentElement;
-const languageButtons = document.querySelectorAll("[data-lang]");
 const themeButton = document.querySelector(".theme");
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 const menu = document.querySelector(".menu");
@@ -8,35 +7,6 @@ const nav = document.querySelector("nav");
 function save(key, value) {
   try { localStorage.setItem(key, value); } catch {}
 }
-
-const localized = [...document.querySelectorAll("[data-zh], [data-label-zh]")].map(element => {
-  const label = element.hasAttribute("data-label-zh");
-  const en = label ? element.getAttribute("aria-label") : element.textContent;
-  const zh = label ? element.dataset.labelZh : element.dataset.zh;
-  return { element, label, en, zh };
-});
-
-function setLanguage(language) {
-  const chinese = language === "zh";
-  root.lang = chinese ? "zh-CN" : "en";
-  document.title = chinese ? "张嘉诚 | 北京大学" : "Jiacheng Zhang | Peking University";
-  for (const { element, label, en, zh } of localized) {
-    const value = chinese ? zh : en;
-    if (label) element.setAttribute("aria-label", value);
-    else element.textContent = value;
-  }
-  languageButtons.forEach(button => {
-    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
-  });
-}
-
-let savedLanguage;
-try { savedLanguage = localStorage.getItem("preferredLang"); } catch {}
-setLanguage(savedLanguage || (navigator.language.startsWith("zh") ? "zh" : "en"));
-languageButtons.forEach(button => button.addEventListener("click", () => {
-  setLanguage(button.dataset.lang);
-  save("preferredLang", button.dataset.lang);
-}));
 
 function setTheme(theme) {
   root.dataset.theme = theme;

@@ -6,11 +6,12 @@
     <meta name="robots" content="noindex" />
     <title>Hobby Room · Jiacheng Zhang</title>
     <link rel="icon" href="assets/monogram.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="room.css" />
-    <script defer src="collection.js"></script>
-    <script type="module" src="room.js"></script>
+    <link rel="stylesheet" href="room.css?v=4" />
+    <script defer src="collection.js?v=4"></script>
+    <script defer src="entrances.js"></script>
+    <script type="module" src="room.js?v=4"></script>
   </head>
-  <body>
+  <body class="night">
     <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="cube" viewBox="0 0 32 34">
         <path fill="#ffad56" d="m16 1 15 8-15 8L1 9z" />
@@ -42,12 +43,13 @@
       <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
     </svg>
     <header>
-      <h1>
-        <svg><use href="#cube" /></svg>Hobby Room
-      </h1>
+      <h1><b>JZ.</b> HOBBY ROOM</h1>
       <div class="tools">
-        <button class="round" id="light" aria-label="切换夜景" title="切换夜景">
-          <svg><use href="#moon" /></svg>
+        <button id="homeView" class="round" title="复位视角" aria-label="复位视角">
+          <svg><use href="#spin" /></svg>
+        </button>
+        <button class="round" id="light" aria-label="切换日景" title="切换日景">
+          <svg><use href="#sun" /></svg>
         </button>
         <a href="index.html"
           ><svg><use href="#left" /></svg>学术主页</a
@@ -82,7 +84,10 @@
         </div>
         <div class="feature">
           <button id="art" aria-label="放大封面"><img alt="" /></button>
-          <div id="info" aria-live="polite"></div>
+          <div>
+            <div id="info" aria-live="polite"></div>
+            <button id="replay" hidden></button>
+          </div>
         </div>
         <div class="rack">
           <button class="round prev" aria-label="上一件">
@@ -98,6 +103,7 @@
     <dialog id="zoom" aria-label="封面大图">
       <button aria-label="收起封面"><img alt="" /></button>
     </dialog>
+    <dialog id="cinema"><canvas></canvas><button>跳过 ›</button></dialog>
     <noscript>请启用 JavaScript 参观房间。</noscript>
   </body>
 </html>

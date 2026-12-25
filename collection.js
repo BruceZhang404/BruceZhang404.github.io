@@ -145,7 +145,7 @@ function select(id) {
   $("#art").classList.toggle("tv", game);
   $("#art").setAttribute("aria-label", game ? "查看游戏封面" : "放大封面");
   $("#info").innerHTML = `<small>${genre}</small><h3>${title}</h3><div>${author}</div><p>${note}</p>
-    <a target="_blank" rel="noopener noreferrer" href="https://bgm.tv/subject/${source}">Bangumi 作品页 ↗</a><span class="status">✓ ${["已挂上右侧画框", "已切换电视画面", "已放到椅边圆桌"][area]}</span>`;
+    <a target="_blank" rel="noopener noreferrer" href="https://bgm.tv/subject/${source}">Bangumi 作品页 ↗</a><span class="status">✓ ${["已挂上左侧画框", "已切换电视画面", "已放上右侧书托"][area]}</span>`;
   const focus = $("#items").contains(document.activeElement);
   $("#items").innerHTML = ids
     .map(

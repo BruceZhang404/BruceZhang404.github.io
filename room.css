@@ -504,10 +504,7 @@ body:not(.ready) .status {
 .ready nav button:before {
   box-shadow: 0 1px 4px #39231636;
 }
-.night.ready nav button:before,
-.night.ready nav button:after {
-  background: #ffdfa4;
-}
+
 @media (max-height: 480px) {
   header {
     padding: 10px 16px;
@@ -551,5 +548,230 @@ body:not(.ready) nav {
   .status {
     margin-left: 8px;
     font-size: 11px;
+  }
+}
+body,
+body.night {
+  --ink: #f4f9ff;
+  --sub: #acb4d2;
+  --base: #0c1022;
+  --bg: #040613;
+  --line: #b8cbff40;
+  --accent: #55faff;
+}
+#stage:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#040413d6, transparent 18%, transparent 79%, #030412ef),
+    radial-gradient(ellipse, #04021700 56%, #05042150);
+}
+body:not(.night) #stage:after {
+  background: linear-gradient(#040413a6, transparent 18%, transparent 78%, #030412eb);
+}
+header {
+  padding: 24px 3.3vw;
+}
+h1 {
+  font-family:
+    Helvetica Neue,
+    Arial,
+    sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  font-weight: 900;
+  font-style: italic;
+  color: #fff;
+}
+h1 b {
+  color: #65feff;
+  font-size: 1.65em;
+  letter-spacing: -0.09em;
+  font-weight: 1000;
+  text-shadow: 0 0 20px #50d7ff82;
+}
+.tools {
+  gap: 12px;
+}
+.tools a,
+.round {
+  border: 1px solid var(--line);
+  background: #090c21b8;
+  backdrop-filter: blur(8px);
+  border-radius: 5px;
+}
+.tools a {
+  height: 42px;
+  padding: 0 16px;
+}
+nav button {
+  --color: #57fbff;
+  position: relative;
+  border: 1px solid var(--color);
+  border-radius: 4px;
+  padding: 11px 20px;
+  background: #090b20e6;
+  box-shadow:
+    inset 0 0 14px #6992ff20,
+    0 5px 20px #020212ac;
+  font-size: 16px;
+  color: white;
+  letter-spacing: 0.065em;
+}
+nav button:nth-child(2) {
+  --color: #ff6899;
+}
+nav button:nth-child(3) {
+  --color: #ffc575;
+}
+nav svg {
+  color: var(--color);
+}
+nav button:hover,
+nav .over {
+  background: var(--color);
+  color: #0b0b1a;
+}
+body.ready nav button:before,
+body.ready nav button:after {
+  background: var(--color);
+  box-shadow: 0 0 10px var(--color);
+}
+#tip {
+  bottom: 4%;
+  color: white;
+  text-shadow: 0 1px 4px #000;
+}
+dialog {
+  border-radius: 8px;
+}
+.gallery {
+  background: linear-gradient(125deg, #171c36, #080a19 65%);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+#art.tv {
+  box-shadow:
+    0 5px #030616,
+    0 10px 35px #384b994d;
+}
+#filters {
+  background: #0005;
+  border-radius: 5px;
+}
+#filters [aria-pressed="true"] {
+  color: #020923;
+  background: var(--accent);
+  border-radius: 4px;
+}
+@media (max-width: 850px), (max-aspect-ratio: 11/10), (max-height: 520px) {
+  .ready nav,
+  body:not(.ready) nav {
+    display: flex;
+    inset: auto 0 12%;
+    transform: none;
+    justify-content: center;
+  }
+  .ready nav button,
+  .ready nav button:last-child {
+    position: static;
+    transform: none;
+  }
+  .ready nav button:before,
+  .ready nav button:after {
+    display: none;
+  }
+  nav button {
+    font-size: 14px;
+    padding: 11px 12px;
+  }
+}
+@media (max-width: 600px) {
+  h1 {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools a {
+    padding: 0 9px;
+    height: 34px;
+    font-size: 12px;
+  }
+  nav button {
+    font-size: 13px;
+    padding: 11px 9px;
+  }
+}
+nav {
+  --stem: 24px;
+}
+body:not(.ready) #homeView {
+  display: none;
+}
+body:not(.ready) #stage {
+  inset: 0;
+  background-size: cover;
+}
+body:not(.ready) nav {
+  top: auto;
+  bottom: 5%;
+  transform: translateX(-50%);
+}
+@media (max-width: 850px), (max-aspect-ratio: 11/10), (max-height: 520px) {
+  body:not(.ready) nav {
+    bottom: 12%;
+    transform: none;
+  }
+}
+#cinema {
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0;
+  background: black;
+  animation: none;
+  overflow: hidden;
+}
+#cinema canvas {
+  width: 100%;
+  height: 100%;
+}
+#cinema button {
+  position: absolute;
+  bottom: 5%;
+  right: 4%;
+  padding: 9px 19px;
+  background: #020413a6;
+  border: 1px solid #fffa;
+  border-radius: 3px;
+  color: white;
+  letter-spacing: 0.1em;
+}
+#replay {
+  display: flex;
+  margin-top: 22px;
+  color: var(--accent);
+  border: 1px solid #41e7ed80;
+  padding: 9px 17px;
+  font-weight: 600;
+  border-radius: 4px;
+  font-size: 14px;
+}
+#replay:hover {
+  color: #000;
+  background: var(--accent);
+}
+#replay[hidden] {
+  display: none;
+}
+@media (max-width: 700px) {
+  #replay {
+    margin-top: 12px;
+    padding: 6px 12px;
   }
 }

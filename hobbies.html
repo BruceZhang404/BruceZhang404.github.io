@@ -1,44 +1,103 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>After hours | Jiacheng Zhang</title>
+    <title>Hobby Room · Jiacheng Zhang</title>
     <link rel="icon" href="assets/monogram.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=2" />
-    <script>
-      try {
-        const theme = localStorage.getItem("preferredTheme");
-        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
-      } catch {}
-      if (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches) {
-        document.documentElement.dataset.theme = "dark";
-      }
-    </script>
-    <style>
-      body {
-        display: grid;
-        place-items: center;
-        min-height: 100vh;
-        min-height: 100svh;
-        text-align: center;
-        padding: 32px 20px;
-      }
-      img { display: block; width: min(100%, 400px); margin: 0 auto 28px; }
-      h1 { font-size: clamp(48px, 8vw, 72px); }
-      h1 span, a { color: var(--accent); }
-      p { margin: 14px auto 32px; text-wrap: balance; }
-      a { display: inline-block; padding: 10px; font-size: 14px; }
-      a:hover { text-decoration: underline; text-underline-offset: 4px; }
-    </style>
+    <link rel="stylesheet" href="room.css" />
+    <script defer src="collection.js"></script>
+    <script type="module" src="room.js"></script>
   </head>
   <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="cube" viewBox="0 0 32 34">
+        <path fill="#ffad56" d="m16 1 15 8-15 8L1 9z" />
+        <path fill="#ee641f" d="m1 9 15 8v16L1 25z" />
+        <path fill="#ae3717" d="m31 9-15 8v16l15-8z" />
+        <path fill="#ffedc3" d="m6 12 5 2.7v6L6 18z" />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M21 14A9.2 9.2 0 0 1 10 3 9.2 9.2 0 1 0 21 14Z" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5Q16 3 12 6v14" />
+      </symbol>
+      <symbol id="pad" viewBox="0 0 24 24">
+        <path d="M7 5h10q4 0 5 12c0 3-3 3-6-1H8c-3 4-6 4-6 1Q3 5 7 5ZM6 10h4m-2-2v4m8-1v.2m2-2.4V9" />
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7" /></symbol>
+      <symbol id="spin" viewBox="0 0 24 24">
+        <path d="M8 7C-2 9-1 17 11 17h2m-4-4 4 4-4 4m7-4C26 15 25 7 13 7h-2m4 4-4-4 4-4" />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+    </svg>
+    <header>
+      <h1>
+        <svg><use href="#cube" /></svg>Hobby Room
+      </h1>
+      <div class="tools">
+        <button class="round" id="light" aria-label="切换夜景" title="切换夜景">
+          <svg><use href="#moon" /></svg>
+        </button>
+        <a href="index.html"
+          ><svg><use href="#left" /></svg>学术主页</a
+        >
+      </div>
+    </header>
     <main>
-      <img src="assets/cat.svg" alt="A ginger cat asleep on a stack of books." />
-      <h1>After hours<span>.</span></h1>
-      <p>You found my hobby page. For now, it’s just the cat.</p>
-      <a href="index.html">← Back to Jiacheng’s academic homepage</a>
+      <div id="stage" aria-hidden="true"></div>
+      <nav aria-label="参观房间">
+        <button data-area="0">
+          <svg><use href="#book" /></svg>漫画架
+        </button>
+        <button data-area="1">
+          <svg><use href="#pad" /></svg>游戏机
+        </button>
+        <button data-area="2">
+          <svg><use href="#search" /></svg>推理小说
+        </button>
+      </nav>
+      <div id="tip">
+        <svg><use href="#spin" /></svg>拖动旋转视角<span>·</span>点击藏品查看
+      </div>
     </main>
+    <dialog aria-labelledby="category">
+      <div class="gallery">
+        <div class="bar">
+          <h2 id="category"></h2>
+          <div id="filters"><button>国漫</button><button>日漫</button></div>
+          <button class="round" id="close" aria-label="返回房间">
+            <svg><use href="#cross" /></svg>
+          </button>
+        </div>
+        <div class="feature">
+          <button id="art" aria-label="放大封面"><img alt="" /></button>
+          <div id="info" aria-live="polite"></div>
+        </div>
+        <div class="rack">
+          <button class="round prev" aria-label="上一件">
+            <svg><use href="#left" /></svg>
+          </button>
+          <div id="items"></div>
+          <button class="round next" aria-label="下一件">
+            <svg><use href="#left" /></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="zoom" aria-label="封面大图">
+      <button aria-label="收起封面"><img alt="" /></button>
+    </dialog>
+    <noscript>请启用 JavaScript 参观房间。</noscript>
   </body>
 </html>

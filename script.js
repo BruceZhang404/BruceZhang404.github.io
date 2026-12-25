@@ -35,6 +35,23 @@ document.addEventListener("keydown", event => {
 });
 matchMedia("(max-width: 740px)").addEventListener("change", () => showMenu(false));
 
+const monogram = document.querySelector(".monogram");
+let taps = [];
+monogram.addEventListener("click", event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  taps = taps.filter(time => event.timeStamp - time < 2000);
+  taps.push(event.timeStamp);
+  if (taps.length === 4) {
+    event.preventDefault();
+    taps = [];
+    location.assign("hobbies.html");
+  } else if (event.detail === 0) {
+    // Following #top would move keyboard focus away from the monogram.
+    event.preventDefault();
+    window.scrollTo(0, 0);
+  }
+});
+
 const teaser = document.querySelector(".teaser");
 const slider = teaser.querySelector("input");
 function updateSplit() {

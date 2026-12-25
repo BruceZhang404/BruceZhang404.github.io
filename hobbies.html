@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>After hours | Jiacheng Zhang</title>
+    <link rel="icon" href="assets/monogram.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=2" />
+    <script>
+      try {
+        const theme = localStorage.getItem("preferredTheme");
+        if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+      } catch {}
+      if (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100svh;
+        text-align: center;
+        padding: 32px 20px;
+      }
+      img { display: block; width: min(100%, 400px); margin: 0 auto 28px; }
+      h1 { font-size: clamp(48px, 8vw, 72px); }
+      h1 span, a { color: var(--accent); }
+      p { margin: 14px auto 32px; text-wrap: balance; }
+      a { display: inline-block; padding: 10px; font-size: 14px; }
+      a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="assets/cat.svg" alt="A ginger cat asleep on a stack of books." />
+      <h1>After hours<span>.</span></h1>
+      <p>You found my hobby page. For now, it’s just the cat.</p>
+      <a href="index.html">← Back to Jiacheng’s academic homepage</a>
+    </main>
+  </body>
+</html>

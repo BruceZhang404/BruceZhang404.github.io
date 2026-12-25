@@ -67,7 +67,17 @@ header {
   align-items: center;
 }
 .header-inner { height: 76px; gap: 38px; }
-.monogram { font-size: 31px; letter-spacing: -.075em; color: var(--ink); margin-right: auto; }
+.monogram {
+  font-size: 31px;
+  letter-spacing: -.075em;
+  color: var(--ink);
+  margin-right: auto;
+  padding: 8px;
+  margin-left: -8px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
 .monogram span { color: var(--accent); }
 nav { gap: clamp(18px, 2.5vw, 33px); font-size: 14px; font-weight: 500; }
 nav a { padding-block: 8px; }
